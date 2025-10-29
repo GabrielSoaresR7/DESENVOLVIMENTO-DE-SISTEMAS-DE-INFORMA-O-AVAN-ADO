@@ -1,0 +1,24 @@
+@model IEnumerable<Library.Application.ViewModels.LivroViewModel>
+@{
+    ViewData["Title"] = "Livros";
+}
+<h1>Livros</h1>
+<p><a asp-action="Create" class="btn btn-primary">Adicionar Livro</a></p>
+<table class="table">
+    <thead><tr><th>Título</th><th>Autor</th><th>Ano</th><th>Disponível</th><th></th></tr></thead>
+    <tbody>
+@foreach(var l in Model) {
+    <tr>
+        <td>@l.Titulo</td>
+        <td>@l.Autor</td>
+        <td>@l.AnoPublicacao</td>
+        <td>@(l.Disponivel ? "Sim" : "Não")</td>
+        <td>
+            <a asp-action="Details" asp-route-id="@l.Id">Details</a> |
+            <a asp-action="Edit" asp-route-id="@l.Id">Edit</a> |
+            <a asp-action="Delete" asp-route-id="@l.Id">Delete</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

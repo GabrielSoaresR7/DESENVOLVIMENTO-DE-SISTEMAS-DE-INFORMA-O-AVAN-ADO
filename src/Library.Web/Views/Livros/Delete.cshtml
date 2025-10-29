@@ -1,0 +1,15 @@
+@model Library.Application.ViewModels.LivroViewModel
+@{
+    ViewData["Title"] = "Excluir";
+}
+<h1>Excluir Livro</h1>
+<h4>Tem certeza que deseja excluir este livro?</h4>
+<div>
+    <h5>@Model.Titulo</h5>
+    <p>@Model.Autor</p>
+</div>
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

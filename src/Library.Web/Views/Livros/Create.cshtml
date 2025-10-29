@@ -1,0 +1,31 @@
+@model Library.Application.ViewModels.LivroViewModel
+@{
+    ViewData["Title"] = "Criar Livro";
+}
+<h1>Criar Livro</h1>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label asp-for="Titulo" class="form-label"></label>
+        <input asp-for="Titulo" class="form-control" />
+        <span asp-validation-for="Titulo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Autor" class="form-label"></label>
+        <input asp-for="Autor" class="form-control" />
+        <span asp-validation-for="Autor" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="AnoPublicacao" class="form-label"></label>
+        <input asp-for="AnoPublicacao" class="form-control" />
+        <span asp-validation-for="AnoPublicacao" class="text-danger"></span>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="Disponivel" class="form-check-input" />
+        <label asp-for="Disponivel" class="form-check-label"></label>
+    </div>
+    <button type="submit" class="btn btn-success">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
